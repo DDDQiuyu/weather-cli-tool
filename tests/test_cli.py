@@ -82,8 +82,18 @@ class TestMain(unittest.TestCase):
     def test_main_city_not_found(self, mock_fetch: MagicMock) -> None:
         """Test city not found error handling."""
         from weather_cli.api import CityNotFoundError
+
         mock_fetch.side_effect = CityNotFoundError("City 'X' not found.")
         exit_code = main(["X"])
+        self.assertEqual(exit_code, 1)
+
+    @patch("weather_cli.cli.OpenMeteoClient.fetch")
+    def test_main_api_error(self, mock_fetch: MagicMock) -> None:
+        """Test WeatherAPIError (non-city-not-found) handling."""
+        from weather_cli.api import WeatherAPIError
+
+        mock_fetch.side_effect = WeatherAPIError("Network timeout")
+        exit_code = main(["Beijing"])
         self.assertEqual(exit_code, 1)
 
     @patch("weather_cli.cli.WttrInClient.fetch")

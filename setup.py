@@ -12,7 +12,7 @@ setup(
     description="A Python CLI tool for querying real-time weather by city name",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/BigBaby/weather-cli-tool",
+    url="https://github.com/BigBaby/" "weather-cli-tool",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",

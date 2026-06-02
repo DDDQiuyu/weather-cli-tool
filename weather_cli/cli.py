@@ -4,8 +4,13 @@ import argparse
 import sys
 from typing import Optional
 
-from weather_cli.api import OpenMeteoClient, WttrInClient, WeatherAPIError, CityNotFoundError, get_weather_description
-
+from weather_cli.api import (
+    OpenMeteoClient,
+    WttrInClient,
+    WeatherAPIError,
+    CityNotFoundError,
+    get_weather_description,
+)
 
 # ANSI color codes
 COLOR_RESET = "\033[0m"
@@ -35,12 +40,32 @@ def print_weather(data: dict, use_color: bool = True) -> None:
     wind = data.get("wind_speed")
 
     if use_color:
-        b = lambda t: colored(t, COLOR_BOLD)
-        c = lambda t: colored(t, COLOR_CYAN)
-        y = lambda t: colored(t, COLOR_YELLOW)
-        g = lambda t: colored(t, COLOR_GREEN)
+
+        def b(t):
+            return colored(t, COLOR_BOLD)  # noqa: E731
+
+        def c(t):
+            return colored(t, COLOR_CYAN)  # noqa: E731
+
+        def y(t):
+            return colored(t, COLOR_YELLOW)  # noqa: E731
+
+        def g(t):
+            return colored(t, COLOR_GREEN)  # noqa: E731
+
     else:
-        b = c = y = g = lambda t: t
+
+        def b(t):
+            return t  # noqa: E731
+
+        def c(t):
+            return t  # noqa: E731
+
+        def y(t):
+            return t  # noqa: E731
+
+        def g(t):
+            return t  # noqa: E731
 
     print()
     print(f"{b('City:')}       {c(city)}")
@@ -104,10 +129,16 @@ def main(argv: Optional[list] = None) -> int:
     try:
         data = client.fetch(args.city)
     except CityNotFoundError as exc:
-        print(colored(f"Error: {exc}", COLOR_RED), file=sys.stderr)
+        print(
+            colored(f"Error: {exc}", COLOR_RED),
+            file=sys.stderr,
+        )
         return 1
     except WeatherAPIError as exc:
-        print(colored(f"Error: {exc}", COLOR_RED), file=sys.stderr)
+        print(
+            colored(f"Error: {exc}", COLOR_RED),
+            file=sys.stderr,
+        )
         return 1
 
     print_weather(data, use_color=not args.no_color)

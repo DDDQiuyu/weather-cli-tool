@@ -1,6 +1,7 @@
 """Weather API clients for Open-Meteo and wttr.in."""
 
 import json
+import urllib.error
 import urllib.request
 import urllib.parse
 from typing import Dict, Any, Optional
@@ -8,11 +9,13 @@ from typing import Dict, Any, Optional
 
 class WeatherAPIError(Exception):
     """Base exception for weather API errors."""
+
     pass
 
 
 class CityNotFoundError(WeatherAPIError):
     """Raised when a city cannot be found."""
+
     pass
 
 
@@ -41,7 +44,7 @@ class OpenMeteoClient:
         try:
             with urllib.request.urlopen(geo_url, timeout=10) as resp:
                 geo_data = json.loads(resp.read().decode("utf-8"))
-        except Exception as exc:
+        except (urllib.error.URLError, urllib.error.HTTPError) as exc:
             raise WeatherAPIError(f"Geocoding request failed: {exc}") from exc
 
         results = geo_data.get("results")
@@ -53,17 +56,21 @@ class OpenMeteoClient:
         timezone = results[0].get("timezone", "auto")
 
         # 2. Fetch weather data
-        weather_params = urllib.parse.urlencode({
-            "latitude": lat,
-            "longitude": lon,
-            "current": "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
-            "timezone": timezone,
-        })
+        weather_params = urllib.parse.urlencode(
+            {
+                "latitude": lat,
+                "longitude": lon,
+                "current": (
+                    "temperature_2m,relative_humidity_2m," "weather_code,wind_speed_10m"
+                ),
+                "timezone": timezone,
+            }
+        )
         weather_url = f"{self.WEATHER_URL}?{weather_params}"
         try:
             with urllib.request.urlopen(weather_url, timeout=10) as resp:
                 weather_data = json.loads(resp.read().decode("utf-8"))
-        except Exception as exc:
+        except (urllib.error.URLError, urllib.error.HTTPError) as exc:
             raise WeatherAPIError(f"Weather request failed: {exc}") from exc
 
         current = weather_data.get("current", {})
@@ -105,7 +112,7 @@ class WttrInClient:
             if exc.code == 404:
                 raise CityNotFoundError(f"City '{city}' not found.") from exc
             raise WeatherAPIError(f"wttr.in request failed: {exc}") from exc
-        except Exception as exc:
+        except (urllib.error.URLError, json.JSONDecodeError) as exc:
             raise WeatherAPIError(f"wttr.in request failed: {exc}") from exc
 
         current = data.get("current_condition", [{}])[0]
@@ -115,7 +122,9 @@ class WttrInClient:
             "temperature": self._to_float(current.get("temp_C")),
             "humidity": self._to_int(current.get("humidity")),
             "wind_speed": self._to_float(current.get("windspeedKmph")),
-            "description": current.get("weatherDesc", [{}])[0].get("value", "Unknown"),
+            "description": (
+                current.get("weatherDesc", [{}])[0].get("value", "Unknown")
+            ),
         }
 
     @staticmethod
