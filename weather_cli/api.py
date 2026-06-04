@@ -60,9 +60,7 @@ class OpenMeteoClient:
             {
                 "latitude": lat,
                 "longitude": lon,
-                "current": (
-                    "temperature_2m,relative_humidity_2m," "weather_code,wind_speed_10m"
-                ),
+                "current": ("temperature_2m,relative_humidity_2m," "weather_code,wind_speed_10m"),
                 "timezone": timezone,
             }
         )
@@ -122,9 +120,7 @@ class WttrInClient:
             "temperature": self._to_float(current.get("temp_C")),
             "humidity": self._to_int(current.get("humidity")),
             "wind_speed": self._to_float(current.get("windspeedKmph")),
-            "description": (
-                current.get("weatherDesc", [{}])[0].get("value", "Unknown")
-            ),
+            "description": (current.get("weatherDesc", [{}])[0].get("value", "Unknown")),
         }
 
     @staticmethod

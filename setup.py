@@ -8,11 +8,12 @@ with open("README.md", "r", encoding="utf-8") as fh:
 setup(
     name="weather-cli-tool",
     version="1.0.0",
-    author="Big Baby",
+    author="DDDQiuYu",
+    license="MIT",
     description="A Python CLI tool for querying real-time weather by city name",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/BigBaby/" "weather-cli-tool",
+    url="https://github.com/DDDQiuyu/weather-cli-tool",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",

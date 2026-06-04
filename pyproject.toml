@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "weather-cli-tool"
+version = "1.0.0"
+description = "A Python CLI tool for querying real-time weather by city name"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "DDDQiuYu", email = "DDDQiuyu@users.noreply.github.com"},
+]
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = {file = "requirements-dev.txt"}
+
+[project.urls]
+Homepage = "https://github.com/DDDQiuyu/weather-cli-tool"
+Repository = "https://github.com/DDDQiuyu/weather-cli-tool"
+Issues = "https://github.com/DDDQiuyu/weather-cli-tool/issues"
+
+[project.scripts]
+weather = "weather_cli.cli:main"
+
+[tool.setuptools]
+packages = ["weather_cli"]
+
+[tool.black]
+line-length = 120
+target-version = ["py38", "py39", "py310", "py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

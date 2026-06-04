@@ -2,7 +2,7 @@
 
 A lightweight Python CLI tool for querying real-time weather by city name.
 
-[![CI](https://github.com/BigBaby/weather-cli-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/BigBaby/weather-cli-tool/actions/workflows/ci.yml)
+[![CI](https://github.com/DDDQiuyu/weather-cli-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/DDDQiuyu/weather-cli-tool/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Features
@@ -17,7 +17,7 @@ A lightweight Python CLI tool for querying real-time weather by city name.
 
 ```bash
 # Clone the repository
-git clone https://github.com/BigBaby/weather-cli-tool.git
+git clone https://github.com/DDDQiuyu/weather-cli-tool.git
 cd weather-cli-tool
 
 # Install dependencies
@@ -78,11 +78,15 @@ weather-cli-tool/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml        # GitHub Actions CI
+├── pyproject.toml        # Build & tool config
+├── setup.py              # Package setup
 ├── README.md
-├── requirements.txt
-├── setup.py
-├── LICENSE
-└── .gitignore
+├── CHANGELOG.md
+├── requirements.txt      # Runtime deps (none, stdlib only)
+├── requirements-dev.txt  # Dev dependencies
+├── .flake8               # Flake8 config
+├── .gitignore
+└── LICENSE
 ```
 
 ## License

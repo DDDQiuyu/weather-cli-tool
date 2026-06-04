@@ -79,6 +79,7 @@ class TestOpenMeteoClient(unittest.TestCase):
     def test_api_error(self, mock_urlopen: MagicMock) -> None:
         """Test WeatherAPIError on network failure."""
         import urllib.error
+
         mock_urlopen.side_effect = urllib.error.URLError("Network error")
 
         with self.assertRaises(WeatherAPIError):
